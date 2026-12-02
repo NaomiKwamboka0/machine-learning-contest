@@ -148,6 +148,7 @@ def main():
 
     # Noisy labels: about 1% of train labels are wrong. Find rows the model is sure are
     # another class, refit without them and keep that only if the honest score improves.
+    oof_raw = oof.copy()
     p_given = oof[np.arange(len(y)), y]
     suspect = (p_given < 0.05) & (oof.max(1) > 0.9)
     report["suspect_labels"] = int(suspect.sum())
@@ -175,7 +176,8 @@ def main():
     report["top_features_gain"] = (imp / imp.sum()).sort_values(ascending=False).head(20).round(4).to_dict()
 
     OUT.mkdir(exist_ok=True); REPORTS.mkdir(exist_ok=True)
-    np.save(OUT / "oof_proba.npy", oof); np.save(OUT / "test_proba.npy", test_p)
+    np.save(OUT / "oof_proba.npy", oof); np.save(OUT / "oof_proba_before_cleaning.npy", oof_raw)
+    np.save(OUT / "test_proba.npy", test_p)
     sub = pd.DataFrame({"id": test["id"], "label": [LABELS[i] for i in (test_p * w).argmax(1)]})
     sub.to_csv(OUT / "submission.csv", index=False)
     report["test_prediction_mix"] = sub["label"].value_counts(normalize=True).round(4).to_dict()
