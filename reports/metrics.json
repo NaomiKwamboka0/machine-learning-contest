@@ -1,0 +1,147 @@
+{
+  "n_features": 93,
+  "models": {
+    "starter features + HistGB": {
+      "oof_macro_f1": 0.8512,
+      "fold_macro_f1": [
+        0.8545,
+        0.8517,
+        0.8508,
+        0.8486,
+        0.8504
+      ]
+    },
+    "my features + logistic reg": {
+      "oof_macro_f1": 0.9561,
+      "fold_macro_f1": [
+        0.9527,
+        0.9585,
+        0.9599,
+        0.9577,
+        0.9517
+      ]
+    },
+    "my features + random forest": {
+      "oof_macro_f1": 0.9599,
+      "fold_macro_f1": [
+        0.9547,
+        0.96,
+        0.9643,
+        0.9625,
+        0.9577
+      ]
+    },
+    "my features + LightGBM": {
+      "oof_macro_f1": 0.9647,
+      "fold_macro_f1": [
+        0.9599,
+        0.9656,
+        0.9684,
+        0.9662,
+        0.9636
+      ]
+    },
+    "LightGBM, suspect rows dropped": {
+      "oof_macro_f1": 0.9653,
+      "fold_macro_f1": [
+        0.9615,
+        0.9664,
+        0.97,
+        0.9667,
+        0.962
+      ]
+    }
+  },
+  "suspect_labels": 458,
+  "used_label_cleaning": true,
+  "class_weights": {
+    "bearing_fault": 1.733,
+    "healthy": 1.051,
+    "imbalance": 1.0,
+    "looseness": 2.014,
+    "misalignment": 1.0
+  },
+  "final_oof_macro_f1": 0.9657,
+  "per_class_f1": {
+    "bearing_fault": 0.9698,
+    "healthy": 0.948,
+    "imbalance": 0.9545,
+    "looseness": 0.9835,
+    "misalignment": 0.9724
+  },
+  "confusion_matrix": {
+    "labels": [
+      "bearing_fault",
+      "healthy",
+      "imbalance",
+      "looseness",
+      "misalignment"
+    ],
+    "matrix": [
+      [
+        3500,
+        151,
+        1,
+        23,
+        0
+      ],
+      [
+        26,
+        5666,
+        91,
+        1,
+        37
+      ],
+      [
+        2,
+        220,
+        3704,
+        0,
+        19
+      ],
+      [
+        15,
+        18,
+        0,
+        2947,
+        26
+      ],
+      [
+        0,
+        77,
+        20,
+        16,
+        3440
+      ]
+    ]
+  },
+  "top_features_gain": {
+    "n_harm_above_floor": 0.1465,
+    "env_max_snr": 0.1355,
+    "kurtosis": 0.1308,
+    "snr_2X": 0.0996,
+    "env_best": 0.0616,
+    "z_amp_2X": 0.0426,
+    "snr_8X": 0.0386,
+    "z_log_rms": 0.0286,
+    "r_3x_1x": 0.0249,
+    "r_2x_1x": 0.0204,
+    "r_2x3x_1x": 0.0194,
+    "crest": 0.0182,
+    "snr_9X": 0.015,
+    "snr_1X": 0.0147,
+    "amp_2X": 0.0134,
+    "snr_4X": 0.0115,
+    "harm_share": 0.0109,
+    "snr_7X": 0.009,
+    "snr_5X": 0.0082,
+    "snr_3X": 0.008
+  },
+  "test_prediction_mix": {
+    "healthy": 0.3154,
+    "imbalance": 0.184,
+    "misalignment": 0.1781,
+    "bearing_fault": 0.1746,
+    "looseness": 0.1479
+  }
+}
