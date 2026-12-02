@@ -1,0 +1,26 @@
+# Competition data and anything made from it stays local (contest rules)
+*.npy
+*.npz
+*.csv
+data/*
+!data/README.md
+cache/
+outputs/
+submission*.csv
+
+# Environments and secrets
+.venv/
+venv/
+.env
+.env.*
+*.pem
+*.key
+
+# Editor and OS
+.DS_Store
+.ipynb_checkpoints/
+__pycache__/
+.vscode/
+.idea/
+PROBLEM_STATEMENT.md
+starter_notebook.ipynb
