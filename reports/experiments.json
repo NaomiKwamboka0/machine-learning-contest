@@ -1,0 +1,48 @@
+{
+  "note": "Every row is scored the same way: 5 stratified folds, same seed, suspect labels left out of fitting, class weights tuned on four folds and applied to the fifth.",
+  "scores": {
+    "first model (93 features, LightGBM)": 0.9652,
+    "dropped: expected-value residual features": 0.9656,
+    "dropped: LightGBM averaged over 3 seeds": 0.9655,
+    "dropped: bigger trees, 63 leaves, lr 0.03": 0.9652,
+    "dropped: 1D CNN on spectra, alone": 0.961,
+    "dropped: MLP on features, alone": 0.959,
+    "dropped: extra trees on precise features, alone": 0.9671,
+    "kept: precise harmonic fit and knock search + LightGBM": 0.97,
+    "dropped: that + CNN blend": 0.9699,
+    "dropped: that + MLP blend": 0.9689,
+    "dropped: that + CNN + MLP blend": 0.9684,
+    "dropped: that + CNN + MLP + extra trees blend": 0.9689
+  },
+  "fold_macro_f1_first_model": [
+    0.9615,
+    0.9664,
+    0.97,
+    0.9667,
+    0.962
+  ],
+  "fold_macro_f1_precise": [
+    0.9649,
+    0.9676,
+    0.9743,
+    0.9719,
+    0.9692
+  ],
+  "cnn_fold_macro_f1": [
+    0.9566,
+    0.9645,
+    0.9655,
+    0.9646,
+    0.959
+  ],
+  "missed_as_healthy": {
+    "first model": {
+      "imbalance": 220,
+      "bearing_fault": 151
+    },
+    "precise": {
+      "imbalance": 184,
+      "bearing_fault": 142
+    }
+  }
+}

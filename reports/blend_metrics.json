@@ -1,0 +1,17 @@
+{
+  "scores": {
+    "lgb": 0.97,
+    "lgb + cnn": 0.9699,
+    "lgb + mlp": 0.9689,
+    "lgb + cnn + mlp": 0.9684,
+    "lgb + cnn + mlp + extra_trees": 0.9689
+  },
+  "chosen": "lgb",
+  "per_class_f1": {
+    "bearing_fault": 0.9713,
+    "healthy": 0.9563,
+    "imbalance": 0.9592,
+    "looseness": 0.9858,
+    "misalignment": 0.9797
+  }
+}
